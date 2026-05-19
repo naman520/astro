@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astrology Insights | CelestiaGuide</title>
+  <meta name="description" content="Read astrology guides about moon signs, crystals, Saturn return, Mercury retrograde, houses, and rising signs.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">CelestiaGuide</span></a>
+      <ul class="nav-links" role="list"><li><a href="horoscope.html">Horoscope</a></li><li><a href="gemstones.html">Gemstones</a></li><li><a href="birth-chart.html">Birth Chart</a></li><li><a href="blog.html">Insights</a></li></ul>
+      <div class="nav-actions"><button class="theme-toggle" aria-label="Toggle theme" id="themeToggle">☀️</button><button class="nav-hamburger" aria-label="Open menu" id="menuToggle" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section page-hero">
+      <div class="container hero-content">
+        <p class="section-label">Journal</p>
+        <h1 class="hero-title">Astrology Insights</h1>
+        <p class="hero-text">Deep but approachable guides for using astrology, lunar cycles, and crystals in everyday life.</p>
+        <div class="blog-search-row">
+          <label class="form-group" for="articleSearch">
+            <span class="filter-label">Search articles</span>
+            <input class="search-input" id="articleSearch" type="search" placeholder="Search moon signs, crystals, Saturn return..." autocomplete="off">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <article class="card featured-article animate-in">
+        <div class="featured-image">
+          <img src="https://picsum.photos/seed/celestia-featured/900/560" alt="Astrology journal beside candles" width="900" height="560" loading="lazy">
+          <span class="badge badge-accent featured-badge">Featured</span>
+        </div>
+        <div>
+          <span class="badge badge-accent">Moon & Planets</span>
+          <h2 class="section-title">What Your Moon Sign Reveals About Your Emotional Self</h2>
+          <p class="section-subtitle">Your Moon sign describes the private weather of your inner life: what restores you, what protects you, and how you instinctively seek safety.</p>
+          <p class="blog-meta"><span>By Mira Sol</span><span>6 min read</span><span>May 20, 2026</span></p>
+          <div class="progress-line" aria-hidden="true"><span></span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="container">
+      <div class="text-center">
+        <p class="section-label">Latest Guides</p>
+        <h2 class="section-title">Read the Sky Clearly</h2>
+      </div>
+      <div class="blog-grid" id="blogGrid"></div>
+      <div class="empty-state card" id="blogEmpty">
+        <h2>No articles found</h2>
+        <p class="text-muted">Try a broader search like moon, crystals, or houses.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">CelestiaGuide</span></a><p>Your guide to the cosmos. Discover your stars, find your stones.</p></div>
+        <div class="footer-nav"><h4>Explore</h4><ul><li><a href="horoscope.html">Daily Horoscope</a></li><li><a href="gemstones.html">Gemstone Guide</a></li><li><a href="birth-chart.html">Birth Chart</a></li><li><a href="blog.html">Astrology Blog</a></li></ul></div>
+        <div class="footer-nav"><h4>Tools</h4><ul><li><a href="birth-chart.html#sun-sign">Sun Sign Calculator</a></li><li><a href="birth-chart.html#moon-sign">Moon Sign Calculator</a></li><li><a href="birth-chart.html#chart">Full Birth Chart</a></li><li><a href="gemstones.html#finder">Gemstone Finder</a></li></ul></div>
+        <div class="footer-newsletter"><h4>Weekly Cosmic Update</h4><p>Get your weekly forecast in your inbox.</p><form class="newsletter-form" onsubmit="handleNewsletter(event)"><input type="email" placeholder="your@email.com" aria-label="Email address" required><button type="submit">Subscribe</button></form></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 CelestiaGuide. Written in the stars.</p><p class="footer-disclaimer">For entertainment purposes.</p></div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script>
+    const posts = [
+      ['Moon & Planets','What Your Moon Sign Reveals About Your Emotional Self','Learn how your Moon sign shapes emotional needs, comfort patterns, and the private rituals that help you feel safe.','Mira Sol','6 min read','May 20, 2026','moon-sign'],
+      ['Crystals','The Best Crystals for Each Zodiac Sign in 2025','A sign-by-sign guide to choosing gemstones for clarity, courage, love, grounding, and abundance this year.','Rhea Vale','7 min read','May 18, 2026','crystals-zodiac'],
+      ['Fundamentals','Saturn Return Explained: A Guide for Your Late 20s','Understand why Saturn return can feel intense, what it asks of you, and how to meet it with maturity.','Theo Ardent','8 min read','May 16, 2026','saturn-return'],
+      ['Moon & Planets','Mercury Retrograde: What It Actually Means (And What It Doesn\'t)','A calm, practical explanation of Mercury retrograde beyond panic, blame, and internet superstition.','Lena Quill','5 min read','May 14, 2026','mercury-retrograde'],
+      ['Relationships','Synastry: How to Check Romantic Compatibility with Birth Charts','Explore how Venus, Mars, Moon, and house overlays can describe chemistry, care, and long-term friction.','Ari Dev','9 min read','May 12, 2026','synastry'],
+      ['Fundamentals','The 12 Astrological Houses and What They Mean for Your Life','A simple map of identity, resources, family, work, relationships, spirituality, and legacy through the houses.','Nora Sky','6 min read','May 10, 2026','twelve-houses'],
+      ['Moon & Planets','New Moon Rituals: Setting Intentions with the Lunar Cycle','Create a grounded new moon practice with journaling, simple timing, and gemstone support.','Isha Moon','4 min read','May 8, 2026','new-moon-rituals'],
+      ['Zodiac Signs','Rising Signs vs Sun Signs: Which One Defines You?','Learn why your Sun and Rising signs describe different layers of identity, visibility, and first impressions.','Mira Sol','5 min read','May 6, 2026','rising-vs-sun']
+    ];
+    const grid = document.getElementById('blogGrid');
+    const search = document.getElementById('articleSearch');
+    const empty = document.getElementById('blogEmpty');
+
+    function esc(value) {
+      return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlight(text, query) {
+      if (!query) return text;
+      return text.replace(new RegExp(`(${esc(query)})`, 'gi'), '<mark>$1</mark>');
+    }
+
+    function categoryClass(category) {
+      return category.toLowerCase().replaceAll(' ', '-').replace('&', 'and');
+    }
+
+    function renderPosts(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = posts.filter(p => `${p[0]} ${p[1]} ${p[2]}`.toLowerCase().includes(q));
+      empty.classList.toggle('show', filtered.length === 0);
+      grid.innerHTML = filtered.map((p, i) => `<article class="card blog-card animate-in" data-category="${categoryClass(p[0])}">
+        <img src="https://picsum.photos/seed/${p[6]}/600/380" alt="${p[1]}" width="600" height="380" loading="lazy">
+        <span class="badge badge-accent">${p[0]}</span>
+        <h3>${highlight(p[1], q)}</h3>
+        <p class="text-muted">${highlight(p[2], q)}</p>
+        <p class="blog-meta"><span>${p[3]}</span><span>${p[4]}</span><span>${p[5]}</span></p>
+        <div class="progress-line" aria-hidden="true"><span></span></div>
+      </article>`).join('');
+    }
+
+    search.addEventListener('input', () => renderPosts(search.value));
+    renderPosts();
+  </script>
+</body>
+</html>

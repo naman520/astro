@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CelestiaGuide | Astrology & Gemstone Guidance</title>
+  <meta name="description" content="Discover your birth chart, daily horoscope, and gemstone matches with CelestiaGuide.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">CelestiaGuide</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="horoscope.html">Horoscope</a></li>
+        <li><a href="gemstones.html">Gemstones</a></li>
+        <li><a href="birth-chart.html">Birth Chart</a></li>
+        <li><a href="blog.html">Insights</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle theme" id="themeToggle">☀️</button>
+        <button class="nav-hamburger" aria-label="Open menu" id="menuToggle" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section home-hero">
+      <div class="hero-content container">
+        <div class="hero-badge">✦ New Moon in Scorpio</div>
+        <h1 class="hero-title">Navigate Life<br><em>with the Stars</em></h1>
+        <p class="hero-text">Discover your birth chart, read your horoscope, and find the gemstones aligned with your cosmic path.</p>
+        <div class="hero-cta">
+          <a href="birth-chart.html" class="btn btn-primary">✦ Reveal My Chart</a>
+          <a href="horoscope.html" class="btn btn-ghost">Today's Horoscope →</a>
+        </div>
+        <div class="hero-stats" aria-label="Astrology site statistics">
+          <span>12 Zodiac Signs</span><span>|</span><span>9 Planets</span><span>|</span><span>150+ Gemstones</span>
+        </div>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">↓</div>
+    </section>
+
+    <section class="cosmic-strip" aria-label="Today's cosmic energy">
+      <div class="container cosmic-grid" id="cosmicStrip">
+        <div class="cosmic-item"><span class="cosmic-icon">☽</span><span class="cosmic-label">Moon Phase</span><span class="cosmic-value" data-cosmic="moon">Waxing Gibbous</span></div>
+        <div class="cosmic-item"><span class="cosmic-icon">♄</span><span class="cosmic-label">Ruling Planet</span><span class="cosmic-value" data-cosmic="planet">Saturn</span></div>
+        <div class="cosmic-item"><span class="cosmic-icon">◈</span><span class="cosmic-label">Energy</span><span class="cosmic-value" data-cosmic="energy">Reflective & Focused</span></div>
+        <div class="cosmic-item"><span class="cosmic-icon">✦</span><span class="cosmic-label">Lucky Color</span><span class="cosmic-value" data-cosmic="color">Indigo</span></div>
+      </div>
+    </section>
+
+    <section class="container text-center animate-in">
+      <p class="section-label">Featured Tools</p>
+      <h2 class="section-title">Your Cosmic Toolkit</h2>
+      <p class="section-subtitle">Use practical astrology tools to understand timing, patterns, relationships, and the stones that support your current season.</p>
+      <div class="grid-auto">
+        <article class="card tool-card">
+          <div class="tool-icon">✦</div>
+          <h3>Birth Chart</h3>
+          <p class="text-muted">Calculate your Sun, Moon, and Rising signs with an interactive chart wheel. Explore planetary patterns without needing an astrology textbook.</p>
+          <a class="card-link" href="birth-chart.html">Explore →</a>
+        </article>
+        <article class="card tool-card">
+          <div class="tool-icon">☽</div>
+          <h3>Daily Horoscope</h3>
+          <p class="text-muted">Read sign-specific guidance for love, career, and wellbeing. Switch between daily, weekly, and monthly views instantly.</p>
+          <a class="card-link" href="horoscope.html">Explore →</a>
+        </article>
+        <article class="card tool-card">
+          <div class="tool-icon">◈</div>
+          <h3>Gemstone Finder</h3>
+          <p class="text-muted">Filter stones by zodiac sign, chakra, intention, and color. Get a personal recommendation when you are not sure where to start.</p>
+          <a class="card-link" href="gemstones.html#finder">Explore →</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="container"><div class="section-divider"></div></div>
+
+    <section class="container animate-in">
+      <div class="text-center">
+        <p class="section-label">Zodiac Preview</p>
+        <h2 class="section-title">What's Your Sign?</h2>
+        <p class="section-subtitle">Jump straight into the forecast for your sign and see how today’s sky is working with your element.</p>
+      </div>
+      <div class="zodiac-mini-grid">
+        <a class="card zodiac-mini" href="horoscope.html#aries"><span class="zodiac-icon">♈</span><h3>Aries</h3><p class="text-muted">Mar 21-Apr 19</p><span class="element-dot dot-fire"></span></a>
+        <a class="card zodiac-mini" href="horoscope.html#taurus"><span class="zodiac-icon">♉</span><h3>Taurus</h3><p class="text-muted">Apr 20-May 20</p><span class="element-dot dot-earth"></span></a>
+        <a class="card zodiac-mini" href="horoscope.html#gemini"><span class="zodiac-icon">♊</span><h3>Gemini</h3><p class="text-muted">May 21-Jun 20</p><span class="element-dot dot-air"></span></a>
+        <a class="card zodiac-mini" href="horoscope.html#cancer"><span class="zodiac-icon">♋</span><h3>Cancer</h3><p class="text-muted">Jun 21-Jul 22</p><span class="element-dot dot-water"></span></a>
+        <a class="card zodiac-mini" href="horoscope.html#leo"><span class="zodiac-icon">♌</span><h3>Leo</h3><p class="text-muted">Jul 23-Aug 22</p><span class="element-dot dot-fire"></span></a>
+        <a class="card zodiac-mini" href="horoscope.html#virgo"><span class="zodiac-icon">♍</span><h3>Virgo</h3><p class="text-muted">Aug 23-Sep 22</p><span class="element-dot dot-earth"></span></a>
+        <a class="card zodiac-mini" href="horoscope.html#libra"><span class="zodiac-icon">♎</span><h3>Libra</h3><p class="text-muted">Sep 23-Oct 22</p><span class="element-dot dot-air"></span></a>
+        <a class="card zodiac-mini" href="horoscope.html#scorpio"><span class="zodiac-icon">♏</span><h3>Scorpio</h3><p class="text-muted">Oct 23-Nov 21</p><span class="element-dot dot-water"></span></a>
+        <a class="card zodiac-mini" href="horoscope.html#sagittarius"><span class="zodiac-icon">♐</span><h3>Sagittarius</h3><p class="text-muted">Nov 22-Dec 21</p><span class="element-dot dot-fire"></span></a>
+        <a class="card zodiac-mini" href="horoscope.html#capricorn"><span class="zodiac-icon">♑</span><h3>Capricorn</h3><p class="text-muted">Dec 22-Jan 19</p><span class="element-dot dot-earth"></span></a>
+        <a class="card zodiac-mini" href="horoscope.html#aquarius"><span class="zodiac-icon">♒</span><h3>Aquarius</h3><p class="text-muted">Jan 20-Feb 18</p><span class="element-dot dot-air"></span></a>
+        <a class="card zodiac-mini" href="horoscope.html#pisces"><span class="zodiac-icon">♓</span><h3>Pisces</h3><p class="text-muted">Feb 19-Mar 20</p><span class="element-dot dot-water"></span></a>
+      </div>
+    </section>
+
+    <section class="container animate-in">
+      <div class="text-center">
+        <p class="section-label">How It Works</p>
+        <h2 class="section-title">Discover in 3 Steps</h2>
+      </div>
+      <div class="steps-grid">
+        <article class="card step-card"><span class="step-number">01</span><div class="step-icon">⌁</div><h3>Enter your birth details</h3><p class="text-muted">Your date, time, and city help estimate the key positions in your chart.</p></article>
+        <article class="card step-card"><span class="step-number">02</span><div class="step-icon">☉</div><h3>Get your cosmic profile</h3><p class="text-muted">See your Big Three, element balance, chart ruler, and planet placements.</p></article>
+        <article class="card step-card"><span class="step-number">03</span><div class="step-icon">◈</div><h3>Find your gemstone match</h3><p class="text-muted">Turn insight into ritual with stones chosen for your signs and intentions.</p></article>
+      </div>
+    </section>
+
+    <section class="container animate-in">
+      <div class="text-center">
+        <p class="section-label">Testimonials</p>
+        <h2 class="section-title">Voices from the Stars</h2>
+      </div>
+      <div class="grid-auto">
+        <blockquote class="card"><p class="stars">★★★★★</p><p>“The birth chart made astrology feel clear instead of overwhelming. I finally understood my Moon sign.”</p><footer class="text-muted">Maya Iyer · Aries Sun, Scorpio Moon</footer></blockquote>
+        <blockquote class="card"><p class="stars">★★★★★</p><p>“I used the gemstone finder before a big career decision. Citrine was exactly the energy I needed.”</p><footer class="text-muted">Rohan Shah · Capricorn Sun, Leo Moon</footer></blockquote>
+        <blockquote class="card"><p class="stars">★★★★★</p><p>“The forecasts are thoughtful and grounded. They feel like prompts, not generic predictions.”</p><footer class="text-muted">Aisha Khan · Libra Sun, Cancer Moon</footer></blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">CelestiaGuide</span></a>
+          <p>Your guide to the cosmos. Discover your stars, find your stones.</p>
+        </div>
+        <div class="footer-nav"><h4>Explore</h4><ul><li><a href="horoscope.html">Daily Horoscope</a></li><li><a href="gemstones.html">Gemstone Guide</a></li><li><a href="birth-chart.html">Birth Chart</a></li><li><a href="blog.html">Astrology Blog</a></li></ul></div>
+        <div class="footer-nav"><h4>Tools</h4><ul><li><a href="birth-chart.html#sun-sign">Sun Sign Calculator</a></li><li><a href="birth-chart.html#moon-sign">Moon Sign Calculator</a></li><li><a href="birth-chart.html#chart">Full Birth Chart</a></li><li><a href="gemstones.html#finder">Gemstone Finder</a></li></ul></div>
+        <div class="footer-newsletter"><h4>Weekly Cosmic Update</h4><p>Get your weekly forecast in your inbox.</p><form class="newsletter-form" onsubmit="handleNewsletter(event)"><input type="email" placeholder="your@email.com" aria-label="Email address" required><button type="submit">Subscribe</button></form></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 CelestiaGuide. Written in the stars.</p><p class="footer-disclaimer">For entertainment purposes.</p></div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script>
+    const rotations = [
+      ['Waxing Gibbous', 'Saturn', 'Reflective & Focused', 'Indigo'],
+      ['First Quarter', 'Mars', 'Brave & Direct', 'Crimson'],
+      ['Full Moon', 'Moon', 'Open & Emotional', 'Silver'],
+      ['Waning Crescent', 'Mercury', 'Curious & Precise', 'Sky Blue'],
+      ['New Moon', 'Venus', 'Soft & Magnetic', 'Rose'],
+      ['Waxing Crescent', 'Jupiter', 'Generous & Expansive', 'Gold'],
+      ['Last Quarter', 'Sun', 'Clear & Renewing', 'Amber']
+    ];
+    const start = new Date(new Date().getFullYear(), 0, 0);
+    const day = Math.floor((new Date() - start) / 86400000);
+    const values = rotations[day % rotations.length];
+    ['moon', 'planet', 'energy', 'color'].forEach((key, i) => {
+      const el = document.querySelector(`[data-cosmic="${key}"]`);
+      if (el) el.textContent = values[i];
+    });
+  </script>
+</body>
+</html>

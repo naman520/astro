@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemstone Guide | CelestiaGuide</title>
+  <meta name="description" content="Find gemstones by zodiac sign, chakra, purpose, and color.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">CelestiaGuide</span></a>
+      <ul class="nav-links" role="list"><li><a href="horoscope.html">Horoscope</a></li><li><a href="gemstones.html">Gemstones</a></li><li><a href="birth-chart.html">Birth Chart</a></li><li><a href="blog.html">Insights</a></li></ul>
+      <div class="nav-actions"><button class="theme-toggle" aria-label="Toggle theme" id="themeToggle">☀️</button><button class="nav-hamburger" aria-label="Open menu" id="menuToggle" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section page-hero">
+      <div class="container hero-content">
+        <p class="section-label">Crystal Library</p>
+        <h1 class="hero-title">Find Your Gemstone</h1>
+        <p class="hero-text">Filter by sign, chakra, intention, and color to discover stones that match your current path.</p>
+      </div>
+    </section>
+
+    <section class="filter-panel" aria-label="Gemstone filters">
+      <div class="container">
+        <div class="filter-group">
+          <span class="filter-label">Zodiac</span>
+          <div class="pill-row" data-filter-group="zodiac"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Chakra</span>
+          <div class="pill-row" data-filter-group="chakra"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Purpose</span>
+          <div class="pill-row" data-filter-group="purpose"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Color</span>
+          <div class="pill-row" data-filter-group="color"></div>
+        </div>
+        <div class="filter-status"><span class="badge badge-accent" id="filterCount">Showing 15 of 15</span><button class="btn btn-ghost btn-sm" id="clearFilters">Clear Filters</button></div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="grid-auto" id="gemGrid"></div>
+      <div class="empty-state card" id="emptyState">
+        <h2>No gemstones match your filters</h2>
+        <p class="text-muted">Try clearing one filter or choosing a broader intention.</p>
+        <button class="btn btn-primary" id="emptyClear">Clear Filters</button>
+      </div>
+    </section>
+
+    <section class="container" id="finder">
+      <div class="card">
+        <p class="section-label">Personal Finder</p>
+        <h2 class="section-title">Not sure which stone is yours?</h2>
+        <div class="finder-box">
+          <div class="form-group">
+            <label for="finderSign">Your zodiac sign</label>
+            <select id="finderSign"></select>
+          </div>
+          <div class="form-group">
+            <label for="finderNeed">What do you need most right now?</label>
+            <select id="finderNeed"></select>
+          </div>
+          <button class="btn btn-primary" id="runFinder">Find My Stones</button>
+        </div>
+        <div class="rec-card-grid" id="finderResults"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="gemModal" role="dialog" aria-modal="true" aria-label="Gemstone detail" tabindex="-1">
+    <div class="modal-box" role="document">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">CelestiaGuide</span></a><p>Your guide to the cosmos. Discover your stars, find your stones.</p></div>
+        <div class="footer-nav"><h4>Explore</h4><ul><li><a href="horoscope.html">Daily Horoscope</a></li><li><a href="gemstones.html">Gemstone Guide</a></li><li><a href="birth-chart.html">Birth Chart</a></li><li><a href="blog.html">Astrology Blog</a></li></ul></div>
+        <div class="footer-nav"><h4>Tools</h4><ul><li><a href="birth-chart.html#sun-sign">Sun Sign Calculator</a></li><li><a href="birth-chart.html#moon-sign">Moon Sign Calculator</a></li><li><a href="birth-chart.html#chart">Full Birth Chart</a></li><li><a href="gemstones.html#finder">Gemstone Finder</a></li></ul></div>
+        <div class="footer-newsletter"><h4>Weekly Cosmic Update</h4><p>Get your weekly forecast in your inbox.</p><form class="newsletter-form" onsubmit="handleNewsletter(event)"><input type="email" placeholder="your@email.com" aria-label="Email address" required><button type="submit">Subscribe</button></form></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 CelestiaGuide. Written in the stars.</p><p class="footer-disclaimer">For entertainment purposes.</p></div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script>
+    const gemstones = [
+      {id:'amethyst',name:'Amethyst',system:'Hexagonal',zodiac:['Pisces','Aquarius'],chakra:'Crown',purpose:['Clarity','Healing'],color:'purple',price:'$$',tags:['Clarity','Calm','Intuition'],pairs:['Clear Quartz','Selenite','Lapis Lazuli'],desc:'A stone of spiritual wisdom and calm perception. Amethyst supports meditation, rest, and the ability to respond rather than react.'},
+      {id:'rose-quartz',name:'Rose Quartz',system:'Trigonal',zodiac:['Taurus','Libra'],chakra:'Heart',purpose:['Love','Healing'],color:'pink',price:'$',tags:['Love','Softness','Repair'],pairs:['Amethyst','Garnet','Moonstone'],desc:'Rose Quartz opens the heart toward tenderness, forgiveness, and relational ease. It is a gentle companion for grief, self-kindness, and intimacy.'},
+      {id:'obsidian',name:'Obsidian',system:'Amorphous',zodiac:['Scorpio','Sagittarius'],chakra:'Root',purpose:['Protection','Grounding'],color:'black',price:'$',tags:['Truth','Protection','Release'],pairs:['Black Tourmaline','Selenite','Clear Quartz'],desc:'Obsidian is volcanic glass used for shadow work and energetic protection. It helps reveal what is ready to be named and released.'},
+      {id:'citrine',name:'Citrine',system:'Trigonal',zodiac:['Leo','Gemini'],chakra:'Solar',purpose:['Abundance','Clarity'],color:'yellow',price:'$$',tags:['Confidence','Prosperity','Joy'],pairs:['Carnelian','Tiger Eye','Clear Quartz'],desc:'Citrine brightens creative confidence and practical optimism. It is often used for manifestation, business focus, and self-belief.'},
+      {id:'lapis-lazuli',name:'Lapis Lazuli',system:'Cubic',zodiac:['Sagittarius','Aquarius'],chakra:'Throat',purpose:['Clarity','Healing'],color:'blue',price:'$$$',tags:['Wisdom','Voice','Truth'],pairs:['Amethyst','Aquamarine','Selenite'],desc:'Lapis Lazuli carries a long history as a stone of kings, scholars, and truth-tellers. It supports clear speech and disciplined insight.'},
+      {id:'moonstone',name:'Moonstone',system:'Monoclinic',zodiac:['Cancer','Pisces'],chakra:'Crown',purpose:['Healing','Love'],color:'white',price:'$$',tags:['Cycles','Dreams','Nurture'],pairs:['Rose Quartz','Aquamarine','Selenite'],desc:'Moonstone connects to intuition, fertility of ideas, and emotional rhythm. It is a beautiful stone for transitions and lunar rituals.'},
+      {id:'malachite',name:'Malachite',system:'Monoclinic',zodiac:['Scorpio','Capricorn'],chakra:'Heart',purpose:['Healing','Protection'],color:'green',price:'$$$',tags:['Transformation','Courage','Heart'],pairs:['Black Tourmaline','Rose Quartz','Clear Quartz'],desc:'Malachite is a bold transformation stone that asks for honesty. It supports emotional courage and boundary work.'},
+      {id:'tigers-eye',name:"Tiger's Eye",system:'Trigonal',zodiac:['Leo','Capricorn'],chakra:'Solar',purpose:['Protection','Abundance'],color:'yellow',price:'$',tags:['Focus','Courage','Action'],pairs:['Citrine','Carnelian','Obsidian'],desc:"Tiger's Eye blends earthiness with fire. It is useful when you need steady confidence, practical courage, and cleaner decisions."},
+      {id:'black-tourmaline',name:'Black Tourmaline',system:'Trigonal',zodiac:['Capricorn','Scorpio'],chakra:'Root',purpose:['Protection','Grounding'],color:'black',price:'$',tags:['Shielding','Grounding','Stability'],pairs:['Selenite','Obsidian','Clear Quartz'],desc:'Black Tourmaline is a classic grounding and protection stone. It is a strong choice for sensitive environments and energetic reset work.'},
+      {id:'labradorite',name:'Labradorite',system:'Triclinic',zodiac:['Aquarius','Sagittarius'],chakra:'Third Eye',purpose:['Clarity','Protection'],color:'blue',price:'$$',tags:['Magic','Vision','Aura'],pairs:['Moonstone','Amethyst','Lapis Lazuli'],desc:'Labradorite supports imagination without losing discernment. Its flash-like sheen mirrors sudden insight and creative awakening.'},
+      {id:'carnelian',name:'Carnelian',system:'Trigonal',zodiac:['Aries','Leo'],chakra:'Sacral',purpose:['Abundance','Healing'],color:'red',price:'$',tags:['Vitality','Creativity','Desire'],pairs:['Citrine','Tiger Eye','Garnet'],desc:'Carnelian warms the body and will. It is used for creativity, sensuality, motivation, and the courage to begin.'},
+      {id:'clear-quartz',name:'Clear Quartz',system:'Trigonal',zodiac:['Aries','Leo','Pisces'],chakra:'Crown',purpose:['Clarity','Healing'],color:'white',price:'$',tags:['Amplify','Cleanse','Focus'],pairs:['Amethyst','Selenite','Citrine'],desc:'Clear Quartz is the amplifier of the crystal world. It clarifies intention and pairs well with nearly every other stone.'},
+      {id:'aquamarine',name:'Aquamarine',system:'Hexagonal',zodiac:['Pisces','Gemini'],chakra:'Throat',purpose:['Healing','Clarity'],color:'blue',price:'$$$',tags:['Calm','Communication','Flow'],pairs:['Moonstone','Lapis Lazuli','Rose Quartz'],desc:'Aquamarine cools emotional heat and supports brave, gentle communication. It is ideal for difficult conversations and nervous-system steadiness.'},
+      {id:'garnet',name:'Garnet',system:'Cubic',zodiac:['Aries','Capricorn'],chakra:'Root',purpose:['Love','Grounding'],color:'red',price:'$$',tags:['Devotion','Vitality','Commitment'],pairs:['Rose Quartz','Carnelian','Black Tourmaline'],desc:'Garnet is a stone of devotion, stamina, and embodied passion. It helps intentions become consistent action.'},
+      {id:'selenite',name:'Selenite',system:'Monoclinic',zodiac:['Cancer','Taurus'],chakra:'Crown',purpose:['Healing','Clarity'],color:'white',price:'$',tags:['Cleanse','Peace','Light'],pairs:['Black Tourmaline','Amethyst','Clear Quartz'],desc:'Selenite is known for cleansing, softness, and luminous reset energy. It is often used to clear other stones and devotional spaces.'}
+    ];
+    const filters = { zodiac:'All', chakra:'All', purpose:'All', color:'All' };
+    const options = {
+      zodiac:['All','Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'],
+      chakra:['All','Root','Sacral','Solar','Heart','Throat','Third Eye','Crown'],
+      purpose:['All','Love','Protection','Clarity','Abundance','Healing','Grounding'],
+      color:['All','purple','pink','black','yellow','blue','green','red','white']
+    };
+    const symbols = {Aries:'♈',Taurus:'♉',Gemini:'♊',Cancer:'♋',Leo:'♌',Virgo:'♍',Libra:'♎',Scorpio:'♏',Sagittarius:'♐',Capricorn:'♑',Aquarius:'♒',Pisces:'♓'};
+    const grid = document.getElementById('gemGrid');
+    let lastFocus = null;
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-gem-detail');
+      if (btn) openModal(btn.dataset.gem, btn);
+    });
+
+    function setupFilters() {
+      Object.entries(options).forEach(([group, values]) => {
+        const row = document.querySelector(`[data-filter-group="${group}"]`);
+        row.innerHTML = values.map(v => group === 'color' && v !== 'All'
+          ? `<button class="color-pill swatch-${v}" data-group="${group}" data-value="${v}" aria-label="Filter color ${v}">${v}</button>`
+          : `<button class="filter-pill" data-group="${group}" data-value="${v}">${v}</button>`).join('');
+      });
+      document.querySelectorAll('[data-group]').forEach(btn => btn.addEventListener('click', () => {
+        filters[btn.dataset.group] = btn.dataset.value;
+        renderGems();
+      }));
+    }
+
+    function updateFilterUI() {
+      document.querySelectorAll('[data-group]').forEach(btn => btn.classList.toggle('active', filters[btn.dataset.group] === btn.dataset.value));
+      const params = Object.entries(filters).filter(([,v]) => v !== 'All').map(([k,v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+      history.replaceState(null, '', params ? `#${params}` : location.pathname);
+    }
+
+    function filteredGems() {
+      return gemstones.filter(g =>
+        (filters.zodiac === 'All' || g.zodiac.includes(filters.zodiac)) &&
+        (filters.chakra === 'All' || g.chakra === filters.chakra) &&
+        (filters.purpose === 'All' || g.purpose.includes(filters.purpose)) &&
+        (filters.color === 'All' || g.color === filters.color)
+      );
+    }
+
+    function renderGems() {
+      updateFilterUI();
+      const list = filteredGems();
+      document.getElementById('filterCount').textContent = `Showing ${list.length} of ${gemstones.length}`;
+      document.getElementById('emptyState').classList.toggle('show', list.length === 0);
+      grid.innerHTML = list.map(g => `<article class="card gem-card" data-zodiac="${g.zodiac.join(' ').toLowerCase()}" data-chakra="${g.chakra.toLowerCase()}" data-purpose="${g.purpose.join(' ').toLowerCase()}" data-color="${g.color}">
+        <div class="gem-image"><img src="https://picsum.photos/seed/${g.id}/400/300" alt="${g.name} crystal" loading="lazy" width="400" height="300"><div class="gem-price">${g.price}</div></div>
+        <div class="gem-body"><div class="gem-header"><h3>${g.name}</h3><span class="gem-system">${g.system}</span></div>
+        <div class="gem-badges">${g.zodiac.slice(0,3).map(z => `<span class="badge badge-accent">${symbols[z]} ${z}</span>`).join('')}<span class="badge badge-accent">${g.chakra}</span></div>
+        <p class="gem-desc">${g.desc}</p><div class="gem-tags">${g.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        <button class="btn-gem-detail" data-gem="${g.id}" onclick="openModal('${g.id}', this)" aria-label="Learn more about ${g.name}">Learn More ✦</button></div>
+      </article>`).join('');
+    }
+
+    function clearFilters() {
+      Object.keys(filters).forEach(k => filters[k] = 'All');
+      renderGems();
+    }
+
+    function openModal(id, trigger) {
+      lastFocus = trigger;
+      const g = gemstones.find(stone => stone.id === id);
+      const content = document.getElementById('modalContent');
+      content.innerHTML = `<div class="modal-intro"><img src="https://picsum.photos/seed/${g.id}-detail/500/500" alt="${g.name} crystal close-up" width="500" height="500"><div><p class="section-label">${g.system}</p><h2 class="section-title">${g.name}</h2><div class="gem-badges">${g.zodiac.map(z => `<span class="badge badge-accent">${symbols[z]} ${z}</span>`).join('')}<span class="badge badge-accent">${g.chakra}</span></div><p class="section-subtitle">${g.desc}</p></div></div>
+      <div class="modal-section"><h3>About this stone</h3><p>${g.name} helps translate intention into daily practice. Work with it during meditation, journaling, altar work, or simple pocket rituals. Its best use is consistent and personal rather than complicated.</p></div>
+      <div class="modal-section"><h3>Healing Properties</h3><div class="mini-grid"><div class="profile-card"><strong>Physical</strong><p class="text-muted">Supports body awareness and calmer routines.</p></div><div class="profile-card"><strong>Emotional</strong><p class="text-muted">Encourages steadiness, courage, and emotional clarity.</p></div><div class="profile-card"><strong>Spiritual</strong><p class="text-muted">Invites intuition, protection, and ritual focus.</p></div></div></div>
+      <div class="modal-section"><h3>How to Use</h3><div class="mini-grid"><div class="profile-card">1. Hold it while setting one clear intention.</div><div class="profile-card">2. Keep it near your desk, bedside, or altar.</div><div class="profile-card">3. Journal one observation after using it.</div></div></div>
+      <div class="modal-section"><h3>How to Cleanse</h3><div class="mini-grid"><div class="profile-card">☽ Moonlight overnight</div><div class="profile-card">◇ Salt bowl nearby</div><div class="profile-card">≈ Running water if safe</div><div class="profile-card">✧ Smoke or sound</div></div></div>
+      <div class="modal-section"><h3>Pairs Well With</h3><div class="gem-tags">${g.pairs.map(p => `<span class="tag">${p}</span>`).join('')}</div></div>
+      <div class="modal-section"><h3>Zodiac Affinity</h3><div class="zodiac-mini-grid">${Object.entries(symbols).map(([name, sym]) => `<span class="card zodiac-mini" style="padding:1.2rem;border-color:${g.zodiac.includes(name) ? 'var(--gold)' : 'var(--border-subtle)'}"><span class="zodiac-icon">${sym}</span><small>${name}</small></span>`).join('')}</div></div>`;
+      const modal = document.getElementById('gemModal');
+      modal.classList.add('open');
+      modal.focus();
+    }
+    window.openModal = openModal;
+
+    function closeModal() {
+      document.getElementById('gemModal').classList.remove('open');
+      if (lastFocus) lastFocus.focus();
+    }
+
+    function hydrateFromHash() {
+      const raw = location.hash.replace('#','');
+      if (!raw) return;
+      new URLSearchParams(raw).forEach((v,k) => { if (filters[k]) filters[k] = v; });
+    }
+
+    function setupFinder() {
+      document.getElementById('finderSign').innerHTML = options.zodiac.filter(x => x !== 'All').map(x => `<option>${x}</option>`).join('');
+      document.getElementById('finderNeed').innerHTML = options.purpose.filter(x => x !== 'All').map(x => `<option>${x}</option>`).join('');
+      document.getElementById('runFinder').addEventListener('click', () => {
+        const sign = document.getElementById('finderSign').value;
+        const need = document.getElementById('finderNeed').value;
+        const picks = gemstones.filter(g => g.zodiac.includes(sign) || g.purpose.includes(need)).slice(0,3);
+        document.getElementById('finderResults').innerHTML = picks.map(g => `<article class="rec-card"><h3>${g.name}</h3><p class="text-muted">Recommended because it supports ${need.toLowerCase()} and resonates with ${sign} themes.</p></article>`).join('');
+      });
+    }
+
+    setupFilters();
+    setupFinder();
+    hydrateFromHash();
+    renderGems();
+    document.getElementById('clearFilters').addEventListener('click', clearFilters);
+    document.getElementById('emptyClear').addEventListener('click', clearFilters);
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('gemModal').addEventListener('click', (e) => { if (e.target.id === 'gemModal') closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>

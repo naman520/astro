@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Horoscope | CelestiaGuide</title>
+  <meta name="description" content="Read daily, weekly, and monthly horoscopes for all 12 zodiac signs.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">CelestiaGuide</span></a>
+      <ul class="nav-links" role="list"><li><a href="horoscope.html">Horoscope</a></li><li><a href="gemstones.html">Gemstones</a></li><li><a href="birth-chart.html">Birth Chart</a></li><li><a href="blog.html">Insights</a></li></ul>
+      <div class="nav-actions"><button class="theme-toggle" aria-label="Toggle theme" id="themeToggle">☀️</button><button class="nav-hamburger" aria-label="Open menu" id="menuToggle" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section page-hero">
+      <div class="container hero-content">
+        <p class="section-label">Forecast</p>
+        <h1 class="hero-title">Daily Horoscope</h1>
+        <p class="hero-text" id="todayDate">Today</p>
+        <div class="tabs" role="tablist" aria-label="Horoscope period">
+          <button class="tab-btn active" data-period="daily" role="tab" aria-selected="true">Daily</button>
+          <button class="tab-btn" data-period="weekly" role="tab" aria-selected="false">Weekly</button>
+          <button class="tab-btn" data-period="monthly" role="tab" aria-selected="false">Monthly</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="horoscope-shell">
+        <div class="horoscope-grid" id="horoscopeGrid"></div>
+        <aside class="side-panel" aria-label="Astrology side panel">
+          <article class="card">
+            <h2>Week at a Glance</h2>
+            <ul class="day-list" id="weekList"></ul>
+          </article>
+          <article class="card">
+            <h2>Planet Watch</h2>
+            <div class="forecast-list">
+              <div class="planet-row"><span>Mercury</span><strong>Gemini</strong></div>
+              <div class="planet-row"><span>Venus</span><strong>Taurus</strong></div>
+              <div class="planet-row"><span>Mars</span><strong>Leo</strong></div>
+              <div class="planet-row"><span>Saturn</span><strong>Pisces</strong></div>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Your sign?</h2>
+            <div class="form-group">
+              <label for="signJump">Jump to a sign</label>
+              <input id="signJump" type="text" placeholder="e.g., Scorpio" autocomplete="off">
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">CelestiaGuide</span></a><p>Your guide to the cosmos. Discover your stars, find your stones.</p></div>
+        <div class="footer-nav"><h4>Explore</h4><ul><li><a href="horoscope.html">Daily Horoscope</a></li><li><a href="gemstones.html">Gemstone Guide</a></li><li><a href="birth-chart.html">Birth Chart</a></li><li><a href="blog.html">Astrology Blog</a></li></ul></div>
+        <div class="footer-nav"><h4>Tools</h4><ul><li><a href="birth-chart.html#sun-sign">Sun Sign Calculator</a></li><li><a href="birth-chart.html#moon-sign">Moon Sign Calculator</a></li><li><a href="birth-chart.html#chart">Full Birth Chart</a></li><li><a href="gemstones.html#finder">Gemstone Finder</a></li></ul></div>
+        <div class="footer-newsletter"><h4>Weekly Cosmic Update</h4><p>Get your weekly forecast in your inbox.</p><form class="newsletter-form" onsubmit="handleNewsletter(event)"><input type="email" placeholder="your@email.com" aria-label="Email address" required><button type="submit">Subscribe</button></form></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 CelestiaGuide. Written in the stars.</p><p class="footer-disclaimer">For entertainment purposes.</p></div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script>
+    const zodiacData = [
+      ['aries','Aries','♈','Mar 21-Apr 19','Fire','Cardinal','Mars','🌟 Inspired','Leo',[3,17,29]],
+      ['taurus','Taurus','♉','Apr 20-May 20','Earth','Fixed','Venus','🌿 Grounded','Virgo',[6,14,22]],
+      ['gemini','Gemini','♊','May 21-Jun 20','Air','Mutable','Mercury','💡 Curious','Libra',[5,12,24]],
+      ['cancer','Cancer','♋','Jun 21-Jul 22','Water','Cardinal','Moon','🌙 Tender','Pisces',[2,11,27]],
+      ['leo','Leo','♌','Jul 23-Aug 22','Fire','Fixed','Sun','🔥 Radiant','Aries',[1,19,30]],
+      ['virgo','Virgo','♍','Aug 23-Sep 22','Earth','Mutable','Mercury','🧭 Precise','Taurus',[8,16,25]],
+      ['libra','Libra','♎','Sep 23-Oct 22','Air','Cardinal','Venus','⚖ Harmonious','Gemini',[7,18,26]],
+      ['scorpio','Scorpio','♏','Oct 23-Nov 21','Water','Fixed','Pluto','🦂 Magnetic','Cancer',[9,13,21]],
+      ['sagittarius','Sagittarius','♐','Nov 22-Dec 21','Fire','Mutable','Jupiter','🏹 Expansive','Aries',[4,15,28]],
+      ['capricorn','Capricorn','♑','Dec 22-Jan 19','Earth','Cardinal','Saturn','⛰ Focused','Taurus',[10,20,31]],
+      ['aquarius','Aquarius','♒','Jan 20-Feb 18','Air','Fixed','Uranus','⚡ Inventive','Libra',[11,23,32]],
+      ['pisces','Pisces','♓','Feb 19-Mar 20','Water','Mutable','Neptune','🌊 Dreamy','Scorpio',[12,18,33]]
+    ];
+    const horoscopeData = {};
+    zodiacData.forEach(([slug, name, symbol, dates, element, modality, ruler, mood, match, lucky], i) => {
+      horoscopeData[slug] = {
+        name, symbol, dates, element, modality, ruler, mood, match, lucky,
+        daily: {
+          forecast: `${name}, today rewards the part of you that can listen before moving. A quiet insight becomes useful when you turn it into one specific action.`,
+          love: 'Lead with honesty and leave room for softness.',
+          career: 'Refine one priority instead of scattering your effort.',
+          health: 'Hydrate, stretch, and give your nervous system a pause.'
+        },
+        weekly: {
+          forecast: `This week asks your ${element.toLowerCase()} nature to choose rhythm over urgency. The clearest opportunity arrives through a conversation you nearly avoid.`,
+          days: ['Mon: name the priority','Tue: edit the plan','Wed: ask directly','Thu: protect focus','Fri: reconnect','Sat: restore energy','Sun: prepare gently']
+        },
+        monthly: {
+          forecast: `${name}, the month opens a threshold around identity, boundaries, and shared momentum.`,
+          themes: ['A cleaner commitment', 'A practical ritual', 'A relationship reset']
+        }
+      };
+    });
+
+    const grid = document.getElementById('horoscopeGrid');
+    const tabs = document.querySelectorAll('.tab-btn');
+    const today = new Date();
+    document.getElementById('todayDate').textContent = today.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+    function renderHoroscope(period = 'daily') {
+      grid.innerHTML = Object.entries(horoscopeData).map(([slug, s]) => {
+        const content = s[period];
+        const detail = period === 'weekly'
+          ? `<ul class="forecast-list">${content.days.map(day => `<li>${day}</li>`).join('')}</ul>`
+          : period === 'monthly'
+            ? `<ul class="forecast-list">${content.themes.map(theme => `<li>✦ ${theme}</li>`).join('')}</ul>`
+            : `<div class="tip-row"><div class="mini-tip"><strong>Love ❤️</strong><br>${content.love}</div><div class="mini-tip"><strong>Career 💼</strong><br>${content.career}</div><div class="mini-tip"><strong>Health 🌿</strong><br>${content.health}</div></div>`;
+        return `<article class="card zodiac-card" id="${slug}">
+          <div class="zodiac-card-head">
+            <span class="zodiac-icon">${s.symbol}</span>
+            <div><h2>${s.name}</h2><p class="text-muted">${s.dates} · ${s.modality} · ${s.ruler}</p></div>
+            <span class="badge element-badge ${s.element.toLowerCase()}">${s.element}</span>
+          </div>
+          <p><strong>${s.mood}</strong></p>
+          <p class="text-muted">${content.forecast}</p>
+          ${detail}
+          <div class="lucky-row">${s.lucky.map(n => `<span class="badge badge-accent">${n}</span>`).join('')}<span class="badge badge-accent">Best match: ${s.match}</span></div>
+        </article>`;
+      }).join('');
+    }
+
+    tabs.forEach(btn => btn.addEventListener('click', () => {
+      tabs.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      renderHoroscope(btn.dataset.period);
+    }));
+    renderHoroscope();
+
+    const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    document.getElementById('weekList').innerHTML = days.map((d, i) => `<li class="${i === today.getDay() ? 'today' : ''}"><span>${d}</span><strong>${['Rest','Begin','Choose','Listen','Ask','Enjoy','Reflect'][i]}</strong></li>`).join('');
+    document.getElementById('signJump').addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const slug = e.target.value.trim().toLowerCase();
+      const card = document.getElementById(slug);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('highlight');
+        setTimeout(() => card.classList.remove('highlight'), 1800);
+      }
+    });
+    if (location.hash) {
+      const target = document.querySelector(location.hash);
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+    }
+  </script>
+</body>
+</html>

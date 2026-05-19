@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Birth Chart Calculator | CelestiaGuide</title>
+  <meta name="description" content="Calculate your Sun, Moon, and Rising signs with an interactive SVG birth chart wheel.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">CelestiaGuide</span></a>
+      <ul class="nav-links" role="list"><li><a href="horoscope.html">Horoscope</a></li><li><a href="gemstones.html">Gemstones</a></li><li><a href="birth-chart.html">Birth Chart</a></li><li><a href="blog.html">Insights</a></li></ul>
+      <div class="nav-actions"><button class="theme-toggle" aria-label="Toggle theme" id="themeToggle">☀️</button><button class="nav-hamburger" aria-label="Open menu" id="menuToggle" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero-section page-hero">
+      <div class="container hero-content">
+        <p class="section-label">Chart Calculator</p>
+        <h1 class="hero-title">Reveal Your Birth Chart</h1>
+        <p class="hero-text">Enter your birth details to calculate your Big Three, draw a simplified interactive chart wheel, and receive gemstone recommendations.</p>
+      </div>
+    </section>
+    <section class="container" id="chart">
+      <div class="chart-layout">
+        <aside class="card chart-form-card">
+          <form id="birthChartForm" class="chart-form">
+            <div class="form-group"><label for="fullName">Your Name</label><input type="text" id="fullName" placeholder="Enter your name" autocomplete="name" required></div>
+            <div class="form-row">
+              <div class="form-group" id="sun-sign"><label for="birthDate">Date of Birth</label><input type="date" id="birthDate" required min="1920-01-01" max="2025-12-31"></div>
+              <div class="form-group" id="moon-sign"><label for="birthTime">Time of Birth <span class="label-note">(for Moon & Rising signs)</span></label><input type="time" id="birthTime" placeholder="HH:MM"><small>Approximate time is okay. Leave blank if unknown.</small></div>
+            </div>
+            <div class="form-group"><label for="birthCity">City of Birth</label><input type="text" id="birthCity" placeholder="e.g., Mumbai, Delhi, London" autocomplete="off"><small>Used to estimate timezone for Moon sign accuracy.</small></div>
+            <button type="submit" class="btn btn-primary btn-full">✦ Calculate My Chart</button>
+          </form>
+        </aside>
+        <section class="chart-results" id="chartResults" hidden>
+          <div class="card big-three">
+            <h2>Your Big Three</h2>
+            <div class="big-three-grid">
+              <div class="sign-card sun"><div class="sign-icon">☀️</div><div class="sign-label">Sun Sign</div><div class="sign-name" id="sunSignName">Scorpio</div><div class="sign-symbol" id="sunSignSymbol">♏</div><div class="sign-desc" id="sunSignDesc">Your core identity...</div></div>
+              <div class="sign-card moon"><div class="sign-icon">☽</div><div class="sign-label">Moon Sign</div><div class="sign-name" id="moonSignName">Cancer</div><div class="sign-symbol" id="moonSignSymbol">♋</div><div class="sign-desc" id="moonSignDesc">Your emotional self...</div><p class="unknown-note" id="moonNote"></p></div>
+              <div class="sign-card rising"><div class="sign-icon">⬆</div><div class="sign-label">Rising Sign</div><div class="sign-name" id="risingSignName">Virgo</div><div class="sign-symbol" id="risingSignSymbol">♍</div><div class="sign-desc" id="risingSignDesc">How others see you...</div></div>
+            </div>
+          </div>
+          <div class="card chart-wheel-section">
+            <h2>Your Birth Chart</h2>
+            <div class="chart-wheel-container"><svg id="birthChartSvg" viewBox="0 0 500 500" aria-label="Birth chart wheel" role="img"></svg></div>
+            <p class="chart-note">Hover over planets to see their signs and degrees.</p>
+          </div>
+          <div class="card personality-profile"><h2>Your Cosmic Profile</h2><div class="profile-grid" id="profileGrid"></div></div>
+          <div class="card gem-recommendation"><h2>Your Power Stones</h2><p class="text-muted">Based on your Sun sign, Moon sign, and chart ruler:</p><div class="rec-card-grid" id="recGemsGrid"></div><a href="gemstones.html" class="btn btn-ghost">Explore All Gemstones →</a></div>
+          <div class="chart-actions"><button onclick="saveChart()" class="btn btn-ghost">💾 Save Reading</button><button onclick="copyChartLink()" class="btn btn-ghost">🔗 Share</button><button onclick="printChart()" class="btn btn-ghost">🖨 Print</button></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">CelestiaGuide</span></a><p>Your guide to the cosmos. Discover your stars, find your stones.</p></div>
+        <div class="footer-nav"><h4>Explore</h4><ul><li><a href="horoscope.html">Daily Horoscope</a></li><li><a href="gemstones.html">Gemstone Guide</a></li><li><a href="birth-chart.html">Birth Chart</a></li><li><a href="blog.html">Astrology Blog</a></li></ul></div>
+        <div class="footer-nav"><h4>Tools</h4><ul><li><a href="birth-chart.html#sun-sign">Sun Sign Calculator</a></li><li><a href="birth-chart.html#moon-sign">Moon Sign Calculator</a></li><li><a href="birth-chart.html#chart">Full Birth Chart</a></li><li><a href="gemstones.html#finder">Gemstone Finder</a></li></ul></div>
+        <div class="footer-newsletter"><h4>Weekly Cosmic Update</h4><p>Get your weekly forecast in your inbox.</p><form class="newsletter-form" onsubmit="handleNewsletter(event)"><input type="email" placeholder="your@email.com" aria-label="Email address" required><button type="submit">Subscribe</button></form></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 CelestiaGuide. Written in the stars.</p><p class="footer-disclaimer">For entertainment purposes.</p></div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script>
+    window.currentChart = null;
+  </script>
+</body>
+</html>
